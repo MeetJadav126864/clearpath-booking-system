@@ -27,7 +27,7 @@ class BookingFactory extends Factory
                 'slug' => 'deep-home-cleaning-' . fake()->unique()->numberBetween(100, 9999),
                 'category' => 'Cleaning',
                 'duration_minutes' => 180,
-                'base_price' => 189.00,
+                'base_price' => 1999.00,
                 'description' => 'Comprehensive top-to-bottom cleaning for apartments and houses.',
                 'is_active' => true,
             ])->id,
@@ -37,7 +37,7 @@ class BookingFactory extends Factory
             'city' => fake()->city(),
             'postal_code' => fake()->postcode(),
             'status' => fake()->randomElement(BookingStatus::values()),
-            'estimated_price' => fake()->randomFloat(2, 85, 320),
+            'estimated_price' => fake()->randomFloat(2, 599, 4999),
             'notes' => fake()->optional(0.6)->sentence(),
         ];
     }

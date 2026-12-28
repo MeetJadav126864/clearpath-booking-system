@@ -199,16 +199,16 @@
 
                 <div class="field">
                     <label for="estimated_price">
-                        Estimated price
+                        Estimated price (INR)
                         <span class="optional-mark">(Optional override)</span>
                     </label>
                     <div class="input-prefix-wrap">
-                        <span class="input-prefix">$</span>
+                        <span class="input-prefix">₹</span>
                         <input
                             type="number"
                             step="0.01"
                             min="0"
-                            max="99999.99"
+                            max="999999.99"
                             id="estimated_price"
                             name="estimated_price"
                             value="{{ $selectedPrice }}"
@@ -357,7 +357,7 @@
 
                 <div class="preview-total-row">
                     <span class="preview-item-label" style="margin: 0;">Estimated Total</span>
-                    <span class="preview-total-price tabular" id="preview-price">$0.00</span>
+                    <span class="preview-total-price tabular" id="preview-price">₹0.00</span>
                 </div>
 
                 <p class="preview-note">

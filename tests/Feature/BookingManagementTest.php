@@ -84,6 +84,8 @@ class BookingManagementTest extends TestCase
         $response->assertRedirect(route('bookings.show', $booking));
         $this->assertEquals('10:30', $booking->preferred_time);
         $this->assertEquals($service->base_price, $booking->estimated_price);
+        $this->assertSame('₹1,999.00', $booking->formatted_price);
+        $this->assertSame('₹1,25,000.50', Service::formatInr(125000.5));
         $this->assertSame(BookingStatus::Pending, $booking->status);
         $this->assertMatchesRegularExpression('/^BK-\d{4}-[A-Z0-9]{5}$/', $booking->booking_reference);
     }

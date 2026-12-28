@@ -66,7 +66,7 @@ class UpdateBookingRequest extends FormRequest
             'city' => ['nullable', 'string', 'max:120'],
             'postal_code' => ['nullable', 'string', 'max:20', 'regex:/^[A-Za-z0-9\-\s]+$/'],
             'status' => ['required', Rule::enum(BookingStatus::class)],
-            'estimated_price' => ['nullable', 'numeric', 'min:0', 'max:99999.99'],
+            'estimated_price' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ];
     }

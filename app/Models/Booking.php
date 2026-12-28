@@ -144,7 +144,7 @@ class Booking extends Model
     {
         $price = $this->estimated_price ?? $this->service?->base_price ?? 0;
 
-        return '$' . number_format((float) $price, 2);
+        return Service::formatInr($price);
     }
 
     public function getIsUpcomingAttribute(): bool

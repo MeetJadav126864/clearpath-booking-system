@@ -56,8 +56,25 @@ class Service extends Model
         return "{$minutes} min";
     }
 
+    public static function formatInr(float|int|string $amount): string
+    {
+        $numeric = round((float) $amount, 2);
+        $isNegative = $numeric < 0;
+        $formatted = number_format(abs($numeric), 2, '.', '');
+        [$integer, $fraction] = explode('.', $formatted);
+
+        if (strlen($integer) > 3) {
+            $lastThree = substr($integer, -3);
+            $rest = substr($integer, 0, -3);
+            $rest = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
+            $integer = $rest . ',' . $lastThree;
+        }
+
+        return ($isNegative ? '-' : '') . '₹' . $integer . '.' . $fraction;
+    }
+
     public function getFormattedPriceAttribute(): string
     {
-        return '$' . number_format((float) $this->base_price, 2);
+        return self::formatInr($this->base_price);
     }
 }

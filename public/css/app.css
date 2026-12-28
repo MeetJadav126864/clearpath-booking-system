@@ -1,65 +1,74 @@
 /* ==========================================================================
    Clearpath Services — Booking System Design System
-   Warm paper canvas, forest pine accent, calm editorial utility.
+   Clean light theme built on user-defined semantic CSS variables.
    ========================================================================== */
 
 :root {
+    --primary: #0d6efd;
+    --secondary: #6c757d;
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #ffc107;
+    --info: #0dcaf0;
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #212529;
+
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-    /* Palette */
-    --bg-canvas: #F6F4EF;
-    --bg-surface: #FFFFFF;
-    --bg-subtle: #F0EDE6;
-    --bg-hover: #F9F8F4;
-    --bg-tint: #EBF3F0;
+    /* Derived surface & border tokens */
+    --bg-canvas: var(--bg);
+    --bg-surface: var(--surface);
+    --bg-subtle: #e9ecef;
+    --bg-hover: #f1f5f9;
+    --bg-tint: #e7f1ff;
 
-    --border-hairline: #E4DFD5;
-    --border-strong: #D0C9BC;
+    --border-hairline: #dee2e6;
+    --border-strong: #ced4da;
 
-    --ink-primary: #1B2220;
-    --ink-secondary: #525B58;
-    --ink-muted: #76807C;
-    --ink-inverse: #FFFFFF;
+    --ink-primary: var(--text);
+    --ink-secondary: #495057;
+    --ink-muted: var(--secondary);
+    --ink-inverse: #ffffff;
 
-    --accent: #1D5C4B;
-    --accent-hover: #15473A;
-    --accent-soft: #E7F1ED;
-    --accent-border: #BDD5CC;
+    --accent: var(--primary);
+    --accent-hover: #0b5ed7;
+    --accent-soft: #e7f1ff;
+    --accent-border: #b6d4fe;
 
-    /* Status colors */
-    --pending-bg: #FDF4E3;
-    --pending-text: #8F5306;
-    --pending-border: #EED5A3;
+    /* Status colors mapped to semantic theme tokens */
+    --pending-bg: #fff3cd;
+    --pending-text: #664d03;
+    --pending-border: #ffecb5;
 
-    --confirmed-bg: #EAF2F8;
-    --confirmed-text: #1A4E73;
-    --confirmed-border: #BDD5E6;
+    --confirmed-bg: #cff4fc;
+    --confirmed-text: #055160;
+    --confirmed-border: #b6effb;
 
-    --progress-bg: #FCEFE8;
-    --progress-text: #94401E;
-    --progress-border: #EFC7B4;
+    --progress-bg: #e7f1ff;
+    --progress-text: #084298;
+    --progress-border: #b6d4fe;
 
-    --completed-bg: #E8F4ED;
-    --completed-text: #185738;
-    --completed-border: #B6DBC6;
+    --completed-bg: #d1e7dd;
+    --completed-text: #0f5132;
+    --completed-border: #badbcc;
 
-    --cancelled-bg: #F8EBEB;
-    --cancelled-text: #872D2D;
-    --cancelled-border: #E5C1C1;
+    --cancelled-bg: #f8d7da;
+    --cancelled-text: #842029;
+    --cancelled-border: #f5c2c7;
 
-    --danger: #A63232;
-    --danger-hover: #862424;
-    --danger-bg: #FDF1F1;
-    --danger-border: #E8C5C5;
+    --danger-hover: #bb2d3b;
+    --danger-bg: #f8d7da;
+    --danger-border: #f1aeb5;
 
     /* Category accents */
-    --cat-cleaning-bg: #E9F4F2;
-    --cat-cleaning-text: #1B5E54;
-    --cat-repairs-bg: #FCEFE8;
-    --cat-repairs-text: #94401E;
-    --cat-consultations-bg: #EDF1F7;
-    --cat-consultations-text: #274A78;
+    --cat-cleaning-bg: #cff4fc;
+    --cat-cleaning-text: #055160;
+    --cat-repairs-bg: #fff3cd;
+    --cat-repairs-text: #664d03;
+    --cat-consultations-bg: #e7f1ff;
+    --cat-consultations-text: #084298;
 
     /* Geometry & elevation */
     --radius-sm: 6px;
@@ -67,11 +76,11 @@
     --radius-lg: 14px;
     --radius-pill: 999px;
 
-    --shadow-xs: 0 1px 2px rgba(27, 34, 32, 0.04);
-    --shadow-sm: 0 2px 8px rgba(27, 34, 32, 0.05), 0 1px 2px rgba(27, 34, 32, 0.03);
-    --shadow-lg: 0 18px 42px rgba(27, 34, 32, 0.14), 0 4px 12px rgba(27, 34, 32, 0.06);
+    --shadow-xs: 0 1px 2px rgba(33, 37, 41, 0.04);
+    --shadow-sm: 0 2px 8px rgba(33, 37, 41, 0.06), 0 1px 2px rgba(33, 37, 41, 0.03);
+    --shadow-lg: 0 18px 42px rgba(33, 37, 41, 0.14), 0 4px 12px rgba(33, 37, 41, 0.06);
 
-    --focus-ring: 0 0 0 3px rgba(29, 92, 75, 0.18);
+    --focus-ring: 0 0 0 3px rgba(13, 110, 253, 0.25);
     --container-max: 1200px;
     --transition: 160ms ease;
 }
@@ -98,7 +107,7 @@ body {
     font-family: var(--font-sans);
     color: var(--ink-primary);
     background-color: var(--bg-canvas);
-    background-image: radial-gradient(circle at 12% 0%, rgba(29, 92, 75, 0.035), transparent 42%);
+    background-image: radial-gradient(circle at 12% 0%, rgba(13, 110, 253, 0.04), transparent 42%);
     line-height: 1.5;
 }
 
@@ -198,7 +207,7 @@ textarea {
     color: var(--ink-inverse);
     display: grid;
     place-items: center;
-    box-shadow: 0 2px 6px rgba(29, 92, 75, 0.25);
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.25);
 }
 
 .brand-sub {
@@ -293,7 +302,7 @@ textarea {
 .btn-primary {
     background-color: var(--accent);
     color: var(--ink-inverse);
-    box-shadow: 0 1px 2px rgba(29, 92, 75, 0.25);
+    box-shadow: 0 1px 2px rgba(13, 110, 253, 0.25);
 }
 
 .btn-primary:hover {
@@ -310,7 +319,7 @@ textarea {
 
 .btn-secondary:hover {
     background-color: var(--bg-hover);
-    border-color: #B9B1A2;
+    border-color: #adb5bd;
     color: var(--ink-primary);
 }
 
@@ -321,7 +330,7 @@ textarea {
 }
 
 .btn-subtle:hover {
-    background-color: #E7E2D8;
+    background-color: #dee2e6;
     color: var(--ink-primary);
 }
 
@@ -343,7 +352,7 @@ textarea {
 
 .btn-danger-outline:hover {
     background-color: var(--danger-bg);
-    border-color: #D9A5A5;
+    border-color: #ea868f;
     color: var(--danger-hover);
 }
 
@@ -567,8 +576,8 @@ textarea {
 
 .dot-all { background-color: var(--ink-muted); }
 .dot-today { background-color: var(--accent); }
-.dot-pending { background-color: #C77C14; }
-.dot-confirmed { background-color: #2B6E9B; }
+.dot-pending { background-color: var(--warning); }
+.dot-confirmed { background-color: var(--info); }
 
 /* Card / Surface */
 .surface {
@@ -707,7 +716,7 @@ textarea {
 .input:hover,
 .select:hover,
 .textarea:hover {
-    border-color: #B4AC9D;
+    border-color: #adb5bd;
 }
 
 .input:focus,
@@ -722,13 +731,13 @@ textarea {
 .select.is-invalid,
 .textarea.is-invalid {
     border-color: var(--danger);
-    background-color: #FFFAFA;
+    background-color: #fff5f5;
 }
 
 .input.is-invalid:focus,
 .select.is-invalid:focus,
 .textarea.is-invalid:focus {
-    box-shadow: 0 0 0 3px rgba(166, 50, 50, 0.14);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2);
 }
 
 .textarea {
@@ -867,7 +876,7 @@ textarea {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    background-color: #FAF9F6;
+    background-color: var(--bg);
     border-bottom: 1px solid var(--border-hairline);
     white-space: nowrap;
 }
@@ -961,7 +970,7 @@ textarea {
     gap: 16px;
     padding: 14px 20px;
     border-top: 1px solid var(--border-hairline);
-    background-color: #FAF9F6;
+    background-color: var(--bg);
     border-bottom-left-radius: var(--radius-lg);
     border-bottom-right-radius: var(--radius-lg);
     flex-wrap: wrap;
@@ -1202,7 +1211,7 @@ a.page-btn:hover {
 
 .summary-card-head {
     padding: 16px 20px;
-    background-color: #FAF9F6;
+    background-color: var(--bg);
     border-bottom: 1px solid var(--border-hairline);
     display: flex;
     align-items: center;
@@ -1312,7 +1321,7 @@ a.page-btn:hover {
 
 .notes-box {
     padding: 15px 18px;
-    background-color: #FAF9F6;
+    background-color: var(--bg);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-md);
     font-size: 0.92rem;
@@ -1339,7 +1348,7 @@ a.page-btn:hover {
     padding: 12px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-hairline);
-    background-color: #FAF9F6;
+    background-color: var(--bg);
     display: flex;
     align-items: center;
     gap: 9px;
@@ -1589,7 +1598,7 @@ a.page-btn:hover {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background-color: rgba(20, 26, 24, 0.46);
+    background-color: rgba(33, 37, 41, 0.48);
     backdrop-filter: blur(2px);
     display: flex;
     align-items: center;
